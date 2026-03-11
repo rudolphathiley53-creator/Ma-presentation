@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEAL-ESG | La bonne nourriture pour tous</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+    /* ═══ HEADER — glisse depuis le haut ═══ */
+    body header {
+        opacity: 0;
+        transform: translateY(-110%);
+        animation: hdrDown 0.70s cubic-bezier(0.34, 1.3, 0.64, 1) 0.05s forwards;
+    }
+    @keyframes hdrDown {
+        from { opacity:0; transform:translateY(-110%); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ═══ LOGO — pop depuis la gauche ═══ */
+    .header-top {
+        opacity: 0;
+        transform: translateX(-30px);
+        animation: logoIn 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) 0.30s forwards;
+    }
+    @keyframes logoIn {
+        from { opacity:0; transform:translateX(-30px); }
+        to   { opacity:1; transform:translateX(0); }
+    }
+
+    /* ═══ NAV CONTAINER — descend ═══ */
+    .nav-container {
+        opacity: 0;
+        transform: translateY(-14px);
+        animation: navIn 0.50s ease 0.42s forwards;
+    }
+    @keyframes navIn {
+        from { opacity:0; transform:translateY(-14px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ═══ NAV LINKS — cascade ═══ */
+    .nav-links li {
+        opacity: 0;
+        transform: translateY(-10px);
+        animation: navLiIn 0.35s ease forwards;
+    }
+    .nav-links li:nth-child(1) { animation-delay: 0.46s; }
+    .nav-links li:nth-child(2) { animation-delay: 0.54s; }
+    .nav-links li:nth-child(3) { animation-delay: 0.62s; }
+    .nav-links li:nth-child(4) { animation-delay: 0.70s; }
+    .nav-links li:nth-child(5) { animation-delay: 0.78s; }
+    @keyframes navLiIn {
+        from { opacity:0; transform:translateY(-10px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ═══ SEARCH + CART — depuis la droite ═══ */
+    .search-bar {
+        opacity: 0; transform: translateX(24px);
+        animation: rightIn 0.50s cubic-bezier(0.34,1.3,0.64,1) 0.52s forwards;
+    }
+    .cart-link {
+        opacity: 0; transform: translateX(24px);
+        animation: rightIn 0.50s cubic-bezier(0.34,1.3,0.64,1) 0.62s forwards;
+    }
+    @keyframes rightIn {
+        from { opacity:0; transform:translateX(24px); }
+        to   { opacity:1; transform:translateX(0); }
+    }
+
+    /* ═══ HERO CONTENU — cascade vers le haut ═══ */
+    .hero-badge                 { animation: heroUp 0.55s cubic-bezier(0.34,1.3,0.64,1) 0.60s both; }
+    .hero-content > .btn-cta   { animation: heroUp 0.55s cubic-bezier(0.34,1.3,0.64,1) 0.70s both; }
+    .hero-content h1            { animation: heroUp 0.65s cubic-bezier(0.34,1.3,0.64,1) 0.82s both; }
+    .hero-content > p           { animation: heroUp 0.55s cubic-bezier(0.34,1.3,0.64,1) 0.94s both; }
+    .hero-content .auth-actions { animation: heroUp 0.55s cubic-bezier(0.34,1.3,0.64,1) 1.04s both; }
+    .hero-stats                 { animation: heroUp 0.55s cubic-bezier(0.34,1.3,0.64,1) 1.14s both; }
+    @keyframes heroUp {
+        from { opacity:0; transform:translateY(32px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ═══ HERO VISUEL (cartes droite) ═══ */
+    .hero-visual {
+        animation: heroRight 0.80s cubic-bezier(0.34,1.2,0.64,1) 0.75s both;
+    }
+    @keyframes heroRight {
+        from { opacity:0; transform:translateX(70px); }
+        to   { opacity:1; transform:translateX(0); }
+    }
+
+    /* ═══ BOUTON EN SAVOIR PLUS ═══ */
+    .Apropos .btn-canva {
+        animation: heroUp 0.55s cubic-bezier(0.34,1.3,0.64,1) 1.22s both;
+    }
+
+    /* Désactiver le système reveal-up pour le hero
+       (les keyframes ci-dessus prennent le relais) */
+    .hero-content .reveal-up,
+    .hero-visual.reveal-right {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    /* ═══ SHIMMER BOUTON CTA ═══ */
+    .btn-cta { position:relative; overflow:hidden; }
+    .btn-cta::after {
+        content:''; position:absolute; inset:0;
+        background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.20) 50%,transparent 60%);
+        transform:translateX(-100%); transition:transform 0.55s ease;
+    }
+    .btn-cta:hover::after { transform:translateX(100%); }
+
+    /* ════════════════════════════════════════════
+       PRELOADER
+    ════════════════════════════════════════════ */
+    #preloader {
+        position: fixed; inset: 0; z-index: 9999;
+        background: linear-gradient(135deg, #0072ff, #00c6ff);
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 18px;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader-logo { font-size: 3rem; animation: preloaderBounce 0.9s ease-in-out infinite alternate; }
+    @keyframes preloaderBounce {
+        from { transform: translateY(0) scale(1); }
+        to   { transform: translateY(-14px) scale(1.1); }
+    }
+    .preloader-text {
+        font-family: 'Clash Display', sans-serif;
+        font-size: 1.4rem; font-weight: 700; color: white; letter-spacing: 2px;
+    }
+    .preloader-bar {
+        width: 140px; height: 3px;
+        background: rgba(255,255,255,0.25); border-radius: 3px; overflow: hidden;
+    }
+    .preloader-bar-fill {
+        height: 100%; background: white; border-radius: 3px;
+        animation: preloaderFill 1.2s ease forwards;
+    }
+    @keyframes preloaderFill { from{width:0%} to{width:100%} }
+
+    /* ════════════════════════════════════════════
+       BARRE D'ANNONCE
+    ════════════════════════════════════════════ */
+    .announce-bar {
+        background: linear-gradient(90deg, #ff6b35, #ffd166, #ff6b35);
+        background-size: 200% 100%;
+        animation: announceBg 3s linear infinite;
+        color: #1a0a00; text-align: center;
+        padding: 9px 20px; font-size: 0.82rem; font-weight: 700;
+        letter-spacing: 0.5px; position: relative; z-index: 200;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    @keyframes announceBg {
+        0%{background-position:0% 50%} 100%{background-position:200% 50%}
+    }
+    .announce-bar a { color: #1a0a00; text-decoration: underline; font-weight: 800; }
+    .announce-close {
+        position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+        background: none; border: none; cursor: pointer;
+        font-size: 1rem; color: #1a0a00; opacity: 0.6; transition: opacity 0.2s;
+    }
+    .announce-close:hover { opacity: 1; }
+
+    /* ════════════════════════════════════════════
+       BURGER MENU MOBILE
+    ════════════════════════════════════════════ */
+    .burger-btn {
+        display: none; flex-direction: column; gap: 5px;
+        background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 10px; padding: 10px; cursor: pointer;
+        transition: background 0.2s;
+    }
+    .burger-btn:hover { background: rgba(255,255,255,0.25); }
+    .burger-btn span {
+        display: block; width: 22px; height: 2px;
+        background: white; border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .burger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger-btn.open span:nth-child(2) { opacity: 0; }
+    .burger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+        display: none; flex-direction: column; gap: 6px;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(0,80,200,0.96); backdrop-filter: blur(20px);
+        padding: 16px 5%; border-top: 1px solid rgba(255,255,255,0.15);
+        z-index: 99; animation: mobileNavIn 0.3s ease;
+    }
+    .mobile-nav.open { display: flex; }
+    @keyframes mobileNavIn {
+        from { opacity:0; transform:translateY(-10px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+    .mobile-nav a {
+        color: white; font-weight: 600; font-size: 1rem;
+        padding: 12px 16px; border-radius: 10px;
+        background: rgba(255,255,255,0.08);
+        transition: background 0.2s; display: block;
+    }
+    .mobile-nav a:hover { background: rgba(255,255,255,0.18); }
+
+    @media (max-width: 900px) {
+        .burger-btn { display: flex; }
+        .nav-container, .search-bar { display: none !important; }
+    }
+
+    /* ════════════════════════════════════════════
+       SECTION COMMENT ÇA MARCHE
+    ════════════════════════════════════════════ */
+    .how-section {
+        padding: 80px 10%;
+        background: rgba(255,255,255,0.04);
+        border-top: 1px solid rgba(255,255,255,0.08);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .how-header { text-align: center; margin-bottom: 52px; }
+    .how-header .section-label { margin-bottom: 10px; }
+    .how-header h2 {
+        font-family: 'Clash Display', sans-serif;
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        font-weight: 700; letter-spacing: -1px;
+    }
+    .how-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0; position: relative;
+    }
+    /* Ligne de connexion entre les étapes */
+    .how-grid::before {
+        content: '';
+        position: absolute; top: 52px; left: 15%; right: 15%; height: 2px;
+        background: linear-gradient(90deg, rgba(255,255,255,0.10), rgba(255,209,102,0.40), rgba(255,255,255,0.10));
+        z-index: 0;
+    }
+    .how-step {
+        text-align: center; padding: 28px 20px;
+        position: relative; z-index: 1;
+        transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .how-step:hover { transform: translateY(-6px); }
+    .how-step-num {
+        width: 56px; height: 56px; border-radius: 50%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+        border: 2px solid rgba(255,209,102,0.50);
+        display: flex; align-items: center; justify-content: center;
+        font-family: 'Clash Display', sans-serif; font-size: 1.4rem;
+        font-weight: 700; color: #ffd166; margin: 0 auto 16px;
+        box-shadow: 0 0 20px rgba(255,209,102,0.15);
+        transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .how-step:hover .how-step-num {
+        box-shadow: 0 0 30px rgba(255,209,102,0.35);
+        border-color: #ffd166;
+    }
+    .how-step-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .how-step h3 {
+        font-family: 'Clash Display', sans-serif;
+        font-size: 1.05rem; font-weight: 600; margin-bottom: 8px;
+    }
+    .how-step p { font-size: 0.85rem; opacity: 0.80; line-height: 1.6; }
+
+    /* ════════════════════════════════════════════
+       SECTION TÉMOIGNAGES
+    ════════════════════════════════════════════ */
+    .testimonials-section {
+        padding: 80px 10%;
+    }
+    .testimonials-header { text-align: center; margin-bottom: 48px; }
+    .testimonials-header h2 {
+        font-family: 'Clash Display', sans-serif;
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        font-weight: 700; letter-spacing: -1px; margin-bottom: 10px;
+    }
+    .testimonials-header p { opacity: 0.80; font-size: 0.95rem; }
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 22px;
+    }
+    .testimonial-card {
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 20px; padding: 28px 24px;
+        backdrop-filter: blur(14px);
+        transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+        position: relative; overflow: hidden;
+    }
+    .testimonial-card::before {
+        content: '"'; position: absolute; top: -10px; right: 20px;
+        font-size: 6rem; font-family: 'Clash Display', sans-serif;
+        color: rgba(255,209,102,0.12); line-height: 1; pointer-events: none;
+    }
+    .testimonial-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.20);
+    }
+    .testimonial-stars { color: #ffd166; font-size: 0.9rem; margin-bottom: 12px; letter-spacing: 2px; }
+    .testimonial-text {
+        font-size: 0.90rem; line-height: 1.7; opacity: 0.90; margin-bottom: 18px;
+        font-style: italic;
+    }
+    .testimonial-author {
+        display: flex; align-items: center; gap: 12px;
+    }
+    .testimonial-avatar {
+        width: 40px; height: 40px; border-radius: 50%;
+        background: linear-gradient(135deg, #ff6b35, #ffd166);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 1rem; color: white; flex-shrink: 0;
+    }
+    .testimonial-name { font-weight: 700; font-size: 0.90rem; }
+    .testimonial-role { font-size: 0.78rem; opacity: 0.65; }
+
+    /* ════════════════════════════════════════════
+       BOUTON RETOUR EN HAUT
+    ════════════════════════════════════════════ */
+    #back-to-top {
+        position: fixed; bottom: 28px; right: 28px; z-index: 500;
+        width: 48px; height: 48px; border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+        border: 1.5px solid rgba(255,255,255,0.30);
+        color: white; font-size: 1.1rem; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        backdrop-filter: blur(12px);
+        opacity: 0; transform: translateY(20px);
+        transition: opacity 0.3s, transform 0.3s, background 0.2s;
+        pointer-events: none;
+    }
+    #back-to-top.visible {
+        opacity: 1; transform: translateY(0); pointer-events: auto;
+    }
+    #back-to-top:hover { background: rgba(255,255,255,0.32); transform: translateY(-3px); }
+
+    /* ════════════════════════════════════════════
+       TOAST PANIER (index)
+    ════════════════════════════════════════════ */
+    #index-toast {
+        position: fixed; bottom: 28px; left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: rgba(10,20,50,0.94); color: white;
+        padding: 12px 24px; border-radius: 50px;
+        font-size: 0.88rem; font-weight: 500;
+        border: 1px solid rgba(255,255,255,0.15);
+        backdrop-filter: blur(16px); z-index: 9000;
+        transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+        pointer-events: none; display: flex; align-items: center; gap: 10px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.28); white-space: nowrap;
+    }
+    #index-toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ════════════════════════════════════════════
+       NAV LINK ACTIF AU SCROLL
+    ════════════════════════════════════════════ */
+    .nav-links a.active-nav {
+        background: rgba(255,255,255,0.18) !important;
+        border-radius: 20px; padding: 4px 10px;
+    }
+
+    /* Smooth scroll global */
+    html { scroll-behavior: smooth; }
+
+    /* ════════════════════════════════════════════
+       BARRE DE PROGRESSION SCROLL
+    ════════════════════════════════════════════ */
+    #scroll-progress {
+        position: fixed; top: 0; left: 0; height: 3px;
+        background: linear-gradient(90deg, #ffd166, #ff6b35, #0072ff);
+        width: 0%; z-index: 9998; transition: width 0.1s linear;
+        box-shadow: 0 0 8px rgba(255,209,102,0.6);
+    }
+
+    /* ════════════════════════════════════════════
+       HEADER STICKY — change de style au scroll
+    ════════════════════════════════════════════ */
+    body header { position: sticky; top: 0; z-index: 100; transition: padding 0.3s, box-shadow 0.3s, background 0.3s; }
+    body header.scrolled {
+        padding: 12px 10% !important;
+        background: rgba(0, 60, 180, 0.97) !important;
+        box-shadow: 0 4px 30px rgba(0,0,0,0.30);
+        backdrop-filter: blur(20px);
+    }
+
+    /* ════════════════════════════════════════════
+       MINI-BARRE COMMANDER (apparaît au scroll)
+    ════════════════════════════════════════════ */
+    #mini-order-bar {
+        position: fixed; bottom: 90px; left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        background: rgba(10,20,60,0.95);
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 50px; padding: 10px 20px 10px 16px;
+        display: flex; align-items: center; gap: 14px;
+        z-index: 490; transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
+        backdrop-filter: blur(16px); box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        white-space: nowrap;
+    }
+    #mini-order-bar.visible { transform: translateX(-50%) translateY(0); }
+    #mini-order-bar span { color: white; font-size: 0.85rem; opacity: 0.85; }
+    #mini-order-bar a {
+        background: linear-gradient(90deg, #ffd166, #ff6b35);
+        color: #1a0a00; border-radius: 50px; padding: 8px 18px;
+        font-weight: 800; font-size: 0.82rem; text-decoration: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    #mini-order-bar a:hover { transform: scale(1.05); box-shadow: 0 4px 14px rgba(255,107,53,0.4); }
+
+    /* ════════════════════════════════════════════
+       COMPTEURS ANIMÉS
+    ════════════════════════════════════════════ */
+    [data-counter] { display: inline-block; }
+
+    /* ════════════════════════════════════════════
+       SECTION FAQ
+    ════════════════════════════════════════════ */
+    .faq-index-section {
+        padding: 80px 10%;
+        background: rgba(0,0,0,0.05);
+        border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .faq-index-header { text-align: center; margin-bottom: 48px; }
+    .faq-index-header h2 {
+        font-family: 'Clash Display', sans-serif;
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        font-weight: 700; letter-spacing: -1px; margin-bottom: 10px;
+    }
+    .faq-index-header p { opacity: 0.80; font-size: 0.95rem; }
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item-index {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 16px; overflow: hidden;
+        transition: border-color 0.25s;
+    }
+    .faq-item-index.open { border-color: rgba(255,209,102,0.40); }
+    .faq-q {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 18px 22px; cursor: pointer; user-select: none;
+        font-weight: 600; font-size: 0.95rem; gap: 16px;
+        transition: background 0.2s;
+    }
+    .faq-q:hover { background: rgba(255,255,255,0.05); }
+    .faq-icon {
+        width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+        background: rgba(255,209,102,0.15); border: 1px solid rgba(255,209,102,0.30);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1rem; font-weight: 700; color: #ffd166;
+        transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.25s;
+    }
+    .faq-item-index.open .faq-icon { transform: rotate(45deg); background: rgba(255,209,102,0.25); }
+    .faq-a {
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s;
+        padding: 0 22px; font-size: 0.88rem; line-height: 1.7; opacity: 0.85;
+    }
+    .faq-item-index.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+
+    /* ════════════════════════════════════════════
+       SECTION NEWSLETTER
+    ════════════════════════════════════════════ */
+    .newsletter-section {
+        padding: 70px 10%;
+        background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(255,209,102,0.08), rgba(0,114,255,0.10));
+        border-top: 1px solid rgba(255,255,255,0.08);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .newsletter-inner {
+        max-width: 640px; margin: 0 auto; text-align: center;
+    }
+    .newsletter-emoji { font-size: 3rem; display: block; margin-bottom: 14px; animation: infoLogoBounce 3s ease-in-out infinite; }
+    .newsletter-section h2 {
+        font-family: 'Clash Display', sans-serif;
+        font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+        font-weight: 700; letter-spacing: -0.5px; margin-bottom: 10px;
+    }
+    .newsletter-section p { opacity: 0.82; font-size: 0.95rem; margin-bottom: 28px; line-height: 1.6; }
+    .newsletter-form {
+        display: flex; gap: 10px; max-width: 480px; margin: 0 auto 14px;
+    }
+    .newsletter-input {
+        flex: 1; padding: 13px 18px; border-radius: 50px;
+        border: 1.5px solid rgba(255,255,255,0.22);
+        background: rgba(255,255,255,0.12);
+        color: white; font-size: 0.92rem;
+        backdrop-filter: blur(10px);
+        transition: border-color 0.25s, background 0.25s;
+        outline: none;
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.55); }
+    .newsletter-input:focus { border-color: #ffd166; background: rgba(255,255,255,0.18); }
+    .newsletter-btn {
+        padding: 13px 24px; border-radius: 50px; border: none; cursor: pointer;
+        background: linear-gradient(90deg, #ffd166, #ff6b35);
+        color: #1a0a00; font-weight: 800; font-size: 0.88rem;
+        transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .newsletter-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255,107,53,0.35); }
+    .newsletter-note { font-size: 0.76rem; opacity: 0.55; }
+    .newsletter-success {
+        display: none; align-items: center; justify-content: center; gap: 10px;
+        background: rgba(46,204,113,0.15); border: 1px solid rgba(46,204,113,0.30);
+        border-radius: 14px; padding: 14px 22px; font-weight: 600; color: #2ecc71;
+    }
+    .newsletter-success.show { display: flex; animation: heroUp 0.5s ease; }
+
+    /* ════════════════════════════════════════════
+       FOOTER COMPLET — 4 colonnes
+    ════════════════════════════════════════════ */
+    .footer-section {
+        background: rgba(0,0,30,0.55) !important;
+        border-top: 1px solid rgba(255,255,255,0.12) !important;
+        padding: 52px 10% 24px !important;
+        backdrop-filter: blur(20px);
+    }
+    .footer-content { display: block !important; }
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 36px; margin-bottom: 40px;
+    }
+    .footer-col-title {
+        font-family: 'Clash Display', sans-serif;
+        font-size: 0.78rem; font-weight: 700;
+        letter-spacing: 2px; text-transform: uppercase;
+        color: #ffd166; margin-bottom: 16px;
+    }
+    .footer-col-brand p { font-size: 0.85rem; opacity: 0.65; line-height: 1.6; margin-top: 8px; }
+    .footer-col-brand .footer-brand-name {
+        font-family: 'Clash Display', sans-serif;
+        font-size: 1.5rem; font-weight: 700;
+    }
+    .footer-col ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+        color: rgba(255,255,255,0.70); font-size: 0.88rem;
+        transition: color 0.2s, padding-left 0.2s;
+        display: inline-block;
+    }
+    .footer-col ul a:hover { color: white; padding-left: 5px; }
+    .footer-col-social .footer-social-row { display: flex; gap: 10px; margin-top: 4px; }
+    .footer-social-icon {
+        width: 38px; height: 38px; border-radius: 50%;
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.14);
+        display: flex; align-items: center; justify-content: center;
+        color: white; font-size: 1rem;
+        transition: background 0.2s, transform 0.2s;
+    }
+    .footer-social-icon:hover { background: rgba(255,255,255,0.25); transform: translateY(-3px); }
+    .footer-bottom {
+        border-top: 1px solid rgba(255,255,255,0.10);
+        padding-top: 22px;
+        display: flex; justify-content: space-between; align-items: center;
+        gap: 16px; flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: 0.80rem; opacity: 0.55; }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { color: rgba(255,255,255,0.55); font-size: 0.80rem; transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: white; }
+    @media (max-width: 900px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media (max-width: 600px) {
+        .footer-grid { grid-template-columns: 1fr; }
+        .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ════════════════════════════════════════════
+       COOKIE CONSENT BANNER
+    ════════════════════════════════════════════ */
+    #cookie-banner {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 8000;
+        background: rgba(5,15,50,0.97); backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(255,255,255,0.12);
+        padding: 18px 5%;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 20px; flex-wrap: wrap;
+        transform: translateY(100%);
+        transition: transform 0.5s cubic-bezier(0.34,1.2,0.64,1);
+    }
+    #cookie-banner.show { transform: translateY(0); }
+    .cookie-text { font-size: 0.85rem; opacity: 0.85; flex: 1; min-width: 240px; line-height: 1.5; }
+    .cookie-text a { color: #ffd166; text-decoration: underline; }
+    .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
+    .cookie-accept {
+        padding: 9px 20px; border-radius: 50px; border: none; cursor: pointer;
+        background: linear-gradient(90deg, #ffd166, #ff6b35);
+        color: #1a0a00; font-weight: 800; font-size: 0.82rem;
+        transition: transform 0.2s;
+    }
+    .cookie-accept:hover { transform: scale(1.05); }
+    .cookie-decline {
+        padding: 9px 16px; border-radius: 50px; cursor: pointer;
+        background: transparent; border: 1px solid rgba(255,255,255,0.25);
+        color: rgba(255,255,255,0.70); font-size: 0.82rem;
+        transition: border-color 0.2s, color 0.2s;
+    }
+    .cookie-decline:hover { border-color: rgba(255,255,255,0.55); color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- ══ BARRE PROGRESSION SCROLL ══ -->
+    <div id="scroll-progress"></div>
+
+    <!-- ══ MINI-BARRE COMMANDER ══ -->
+    <div id="mini-order-bar">
+        <span>🍽️ Vous avez faim ?</span>
+        <a href="plat_menu.html">Commander maintenant</a>
+    </div>
+
+    <!-- ══ COOKIE CONSENT ══ -->
+    <div id="cookie-banner" role="dialog" aria-label="Consentement cookies">
+        <p class="cookie-text">🍪 Nous utilisons des cookies pour améliorer votre expérience. En continuant, vous acceptez notre <a href="politique-confidentialite.html">politique de confidentialité</a>.</p>
+        <div class="cookie-actions">
+            <button class="cookie-decline" id="cookie-decline">Refuser</button>
+            <button class="cookie-accept" id="cookie-accept">Accepter</button>
+        </div>
+    </div>
+    <div id="preloader">
+        <div class="preloader-logo">🍽️</div>
+        <div class="preloader-text">MEAL-ESG</div>
+        <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    </div>
+
+    <!-- ══ BARRE D'ANNONCE ══ -->
+    <div class="announce-bar" id="announce-bar">
+        <span>🎉 Nouveau menu disponible cette semaine !</span>
+        <a href="plat_menu.html">Voir le menu →</a>
+        <button class="announce-close" id="announce-close" title="Fermer">✕</button>
+    </div>
+
+    <!-- ══ TOAST PANIER ══ -->
+    <div id="index-toast">🛒 <span id="index-toast-msg">Ajouté au panier !</span></div>
+
+    <!-- ══ BOUTON RETOUR EN HAUT ══ -->
+    <button id="back-to-top" title="Retour en haut" aria-label="Retour en haut">↑</button>
+
+    <!-- ══ HERO / ACCUEIL ══ -->
+    <section class="Accueil">
+        <header>
+            <nav>
+                <div class="header-top">
+                    <div class="logo">
+                        <img src="Logo Marketing Agency Digital..png" alt="Logo de MEAL-ESG">
+                    </div>
+                    <div>
+                        <h2>MEAL-ESG</h2>
+                        <p class="tenses">La bonne nourriture pour tous.</p>
+                    </div>
+                </div>
+
+                <div class="nav-container">
+                    <ul class="nav-links">
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="plat_menu.html">Menu</a></li>
+                        <li><a href="#">Paiement</a></li>
+                        <li><a href="#Apropos-section">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="search-bar">
+                    <span class="search-icon" aria-hidden="true">🔍</span>
+                    <label for="search" class="visually-hidden">Rechercher</label>
+                    <input type="text" id="search" placeholder="Rechercher un plat..." aria-label="Rechercher un plat">
+                </div>
+
+                <a href="cart.html" class="cart-link" title="Panier">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+
+                <!-- Burger mobile -->
+                <button class="burger-btn" id="burger-btn" aria-label="Menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+
+            <!-- Nav mobile -->
+            <div class="mobile-nav" id="mobile-nav" role="navigation">
+                <a href="#" onclick="closeMobileNav()">🏠 Accueil</a>
+                <a href="plat_menu.html" onclick="closeMobileNav()">🍽️ Menu</a>
+                <a href="#" onclick="closeMobileNav()">💳 Paiement</a>
+                <a href="#Apropos-section" onclick="closeMobileNav()">ℹ️ À propos</a>
+                <a href="contact.html" onclick="closeMobileNav()">📩 Contact</a>
+                <a href="connexion.html" onclick="closeMobileNav()" style="background:rgba(255,255,255,0.18);font-weight:700;">🔑 Connexion</a>
+            </div>
+            <hr>
+        </header>
+
+        <!-- Orbes décoratifs flottants -->
+        <div class="hero-orb orb-1" aria-hidden="true"></div>
+        <div class="hero-orb orb-2" aria-hidden="true"></div>
+        <div class="hero-orb orb-3" aria-hidden="true"></div>
+
+        <div class="container">
+            <div class="right hero-content">
+                <!-- Badge "nouveau" -->
+                <div class="hero-badge reveal-up" style="--d:0.05s">
+                    <span class="badge-dot"></span>
+                    <span>Prototype ESGIS · 2026</span>
+                </div>
+
+                <a href="plat_menu.html" class="btn-cta reveal-up" style="--d:0.1s">
+                    Commander maintenant
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <h1 class="reveal-up" style="--d:0.18s">
+                    Bienvenue sur<br><span class="color">MEAL-ESG</span>
+                </h1>
+
+                <p class="reveal-up" style="--d:0.28s">
+                    Découvrez notre plateforme de cantine en ligne, où la qualité rencontre la commodité.
+                    Commandez vos repas préférés en quelques clics et profitez d'une expérience
+                    culinaire exceptionnelle, directement à votre porte.
+                </p>
+
+                <!-- Actions selon session -->
+                <div class="auth-actions reveal-up" style="--d:0.36s" id="hero-auth-actions">
+                    <!-- injecté par JS -->
+                </div>
+
+                <!-- Chiffres clés rapides -->
+                <div class="hero-stats reveal-up" style="--d:0.44s">
+                    <div class="hero-stat">
+                        <strong>15+</strong>
+                        <span>Clients</span>
+                    </div>
+                    <div class="hero-stat-sep"></div>
+                    <div class="hero-stat">
+                        <strong>50+</strong>
+                        <span>Commandes</span>
+                    </div>
+                    <div class="hero-stat-sep"></div>
+                    <div class="hero-stat">
+                        <strong>100%</strong>
+                        <span>Satisfaits</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte flottante côté droit -->
+            <div class="hero-visual reveal-right" style="--d:0.22s" aria-hidden="true">
+                <div class="hero-card">
+                    <div class="hero-card-inner">
+                        <span class="hero-card-emoji">🍽️</span>
+                        <div>
+                            <p class="hero-card-title">Menu du jour</p>
+                            <p class="hero-card-sub">Frites-Poulet · Pizza · Tacos</p>
+                        </div>
+                    </div>
+                    <div class="hero-card-badge">🔥 Populaire</div>
+                </div>
+                <div class="hero-card hero-card-2">
+                    <div class="hero-card-inner">
+                        <span class="hero-card-emoji">⚡</span>
+                        <div>
+                            <p class="hero-card-title">Livraison rapide</p>
+                            <p class="hero-card-sub">Prêt en 15 min</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-emoji fe1">🍕</div>
+                <div class="floating-emoji fe2">🌮</div>
+                <div class="floating-emoji fe3">🍜</div>
+            </div>
+        </div>
+
+        <div class="Apropos">
+            <a href="contact.html" class="btn-canva btn-visit reveal-up" style="--d:0.5s">
+                En savoir plus <span class="btn-after" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ══ À PROPOS ══ -->
+    <section id="Apropos-section" class="about-section">
+        <div class="about-container">
+            <div class="about-header">
+                <p class="section-label reveal-up">✦ Qui sommes-nous ?</p>
+                <h2 class="reveal-up" style="--d:0.08s">À propos de MEAL-ESG</h2>
+                <p class="about-subtitle reveal-up" style="--d:0.14s">Votre plateforme de restauration en ligne de confiance à ESGIS</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card reveal-up" style="--d:0.05s">
+                    <div class="card-icon">🍽️</div>
+                    <h3>Qualité Premium</h3>
+                    <p>Nous sélectionnons les meilleurs ingrédients locaux pour vous proposer des repas de qualité exceptionnelle, préparés avec soin par nos chefs expérimentés.</p>
+                </div>
+                <div class="about-card reveal-up" style="--d:0.12s">
+                    <div class="card-icon">🌱</div>
+                    <h3>Éco-Responsabilité</h3>
+                    <p>Nous nous engageons pour la durabilité avec des emballages recyclables et des partenariats avec des fournisseurs écoresponsables.</p>
+                </div>
+                <div class="about-card reveal-up" style="--d:0.19s">
+                    <div class="card-icon">⚡</div>
+                    <h3>Livraison Rapide</h3>
+                    <p>Nos plats sont livrés rapidement et en toute sécurité, pour que vous puissiez profiter de votre repas sans attendre.</p>
+                </div>
+                <div class="about-card reveal-up" style="--d:0.26s">
+                    <div class="card-icon">👥</div>
+                    <h3>Communauté</h3>
+                    <p>Nous soutenons les restaurateurs locaux et les petits producteurs, créant ainsi une véritable communauté autour de la bonne nourriture.</p>
+                </div>
+                <div class="about-card reveal-up" style="--d:0.33s">
+                    <div class="card-icon">💰</div>
+                    <h3>Prix Accessibles</h3>
+                    <p>Profitez d'une gastronomie accessible à tous avec nos tarifs compétitifs et nos offres spéciales régulières.</p>
+                </div>
+                <div class="about-card reveal-up" style="--d:0.40s">
+                    <div class="card-icon">🔒</div>
+                    <h3>Paiement Sécurisé</h3>
+                    <p>Vos données personnelles et vos paiements sont protégés par les standards de sécurité les plus élevés du secteur.</p>
+                </div>
+            </div>
+
+            <div class="about-story reveal-up" style="--d:0.1s">
+                <div class="story-content">
+                    <h3>Notre Histoire</h3>
+                    <p>Fondée en 2024, MEAL-ESG est née d'une vision simple : rendre la gastronomie accessible à tous. Nous croyons que manger bien et manger sain ne devraient pas être un luxe. C'est pourquoi nous avons créé une plateforme qui connecte les meilleurs restaurants et les clients qui cherchent une expérience culinaire authentique.</p>
+                    <p>Aujourd'hui, nous servons des étudiants satisfaits chaque jour, avec une équipe passionnée dédiée à l'excellence du service et de la qualité.</p>
+                </div>
+                <div class="story-stats">
+                    <div class="stat">
+                        <h4>15+</h4>
+                        <p>Clients satisfaits</p>
+                    </div>
+                    <div class="stat">
+                        <h4>50+</h4>
+                        <p>Commandes effectuées</p>
+                    </div>
+                    <div class="stat">
+                        <h4>100%</h4>
+                        <p>Satisfaction garantie</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-cta reveal-up" style="--d:0.1s">
+                <h3>Prêt à découvrir une nouvelle expérience ?</h3>
+                <button class="btn-primary about-btn"><a href="connexion.html">Commencer maintenant</a></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ MENU APERÇU ══ -->
+    <section id="menu-section" class="menu-section">
+        <div class="menu-container">
+            <div class="menu-header">
+                <p class="section-label reveal-up">🍴 Nos spécialités</p>
+                <h2 class="reveal-up" style="--d:0.08s">Notre Menu</h2>
+                <p class="menu-sub reveal-up" style="--d:0.14s">Découvrez une sélection de nos plats les plus appréciés.</p>
+            </div>
+
+            <div class="menu-grid">
+                <article class="menu-card reveal-up" style="--d:0.05s">
+                    <div class="menu-card-img-wrap">
+                        <img src="plat1.jpg" alt="Poulet rôti">
+                        <div class="menu-card-badge">⭐ Populaire</div>
+                    </div>
+                    <h3>Poulet rôti</h3>
+                    <p>Accompagné de légumes frais et riz parfumé.</p>
+                    <div class="card-footer">
+                        <span class="price">3.50€</span>
+                        <a href="#" class="btn-cta small btn-order add-to-cart"
+                            data-id="plat-poulet" data-name="Poulet rôti" data-price="3.5">
+                            + Ajouter
+                        </a>
+                    </div>
+                </article>
+
+                <article class="menu-card reveal-up" style="--d:0.14s">
+                    <div class="menu-card-img-wrap">
+                        <img src="plat2.jpg" alt="Poisson grillé">
+                    </div>
+                    <h3>Poisson grillé</h3>
+                    <p>Filet de poisson mariné, servi avec frites maison.</p>
+                    <div class="card-footer">
+                        <span class="price">800 FCFA</span>
+                        <a href="#" class="btn-cta small btn-order add-to-cart"
+                            data-id="plat-poisson" data-name="Poisson grillé" data-price="4.0">
+                            + Ajouter
+                        </a>
+                    </div>
+                </article>
+
+                <article class="menu-card reveal-up" style="--d:0.23s">
+                    <div class="menu-card-img-wrap">
+                        <img src="plat3.jpg" alt="Salade fraîche">
+                        <div class="menu-card-badge new-badge">🔥 Nouveau</div>
+                    </div>
+                    <h3>Salade fraîche</h3>
+                    <p>Mélange de crudités, vinaigrette maison.</p>
+                    <div class="card-footer">
+                        <span class="price">2.50€</span>
+                        <a href="#" class="btn-cta small btn-order add-to-cart"
+                            data-id="plat-salade" data-name="Salade fraîche" data-price="2.5">
+                            + Ajouter
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="menu-cta reveal-up" style="--d:0.1s">
+                <a href="plat_menu.html" class="btn-cta">
+                    Voir tout le menu <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ COMMENT ÇA MARCHE ══ -->
+    <section class="how-section">
+        <div class="how-header">
+            <p class="section-label reveal-up">⚡ Simple & rapide</p>
+            <h2 class="reveal-up" style="--d:0.08s">Comment ça marche ?</h2>
+        </div>
+        <div class="how-grid">
+            <div class="how-step reveal-up" style="--d:0.05s">
+                <div class="how-step-num">1</div>
+                <span class="how-step-icon">🔑</span>
+                <h3>Créez un compte</h3>
+                <p>Inscrivez-vous en quelques secondes avec votre email et commencez à explorer le menu.</p>
+            </div>
+            <div class="how-step reveal-up" style="--d:0.14s">
+                <div class="how-step-num">2</div>
+                <span class="how-step-icon">🍽️</span>
+                <h3>Choisissez vos plats</h3>
+                <p>Parcourez notre menu varié et ajoutez vos plats préférés à votre panier en un clic.</p>
+            </div>
+            <div class="how-step reveal-up" style="--d:0.23s">
+                <div class="how-step-num">3</div>
+                <span class="how-step-icon">💳</span>
+                <h3>Payez en sécurité</h3>
+                <p>Finalisez votre commande avec notre système de paiement sécurisé et fiable.</p>
+            </div>
+            <div class="how-step reveal-up" style="--d:0.32s">
+                <div class="how-step-num">4</div>
+                <span class="how-step-icon">⚡</span>
+                <h3>Récupérez votre repas</h3>
+                <p>Votre commande est prête en 15 minutes. Venez la récupérer ou faites-vous livrer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ TÉMOIGNAGES ══ -->
+    <section class="testimonials-section">
+        <div class="testimonials-header">
+            <p class="section-label reveal-up">💬 Ce qu'ils disent</p>
+            <h2 class="reveal-up" style="--d:0.08s">Avis de nos étudiants</h2>
+            <p class="reveal-up" style="--d:0.14s">La satisfaction de nos clients est notre priorité.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal-up" style="--d:0.05s">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">Super service ! Les plats sont toujours frais et bien préparés. Je commande tous les midis depuis 2 mois, je n'ai jamais été déçu.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">K</div>
+                    <div>
+                        <p class="testimonial-name">Kofi Mensah</p>
+                        <p class="testimonial-role">Étudiant L3 Informatique</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal-up" style="--d:0.14s">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">La commande en ligne est vraiment pratique, surtout entre deux cours. Le Poulet rôti est incroyable. Je recommande vivement à tous !</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar" style="background:linear-gradient(135deg,#00c6ff,#0072ff)">A</div>
+                    <div>
+                        <p class="testimonial-name">Ama Dossou</p>
+                        <p class="testimonial-role">Étudiante M1 Finance</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal-up" style="--d:0.23s">
+                <div class="testimonial-stars">★★★★☆</div>
+                <p class="testimonial-text">Le système est bien pensé et facile à utiliser. Les prix sont très abordables pour un étudiant. La barre de recherche est top pour trouver vite.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar" style="background:linear-gradient(135deg,#2ecc71,#00c6ff)">Y</div>
+                    <div>
+                        <p class="testimonial-name">Yao Akakpo</p>
+                        <p class="testimonial-role">Étudiant L2 Marketing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ FAQ ══ -->
+    <section class="faq-index-section">
+        <div class="faq-index-header">
+            <p class="section-label reveal-up">❓ Questions fréquentes</p>
+            <h2 class="reveal-up" style="--d:0.08s">Tout ce que vous devez savoir</h2>
+            <p class="reveal-up" style="--d:0.14s">Vous avez une question ? On a sûrement la réponse.</p>
+        </div>
+        <div class="faq-list reveal-up" style="--d:0.1s">
+            <div class="faq-item-index">
+                <div class="faq-q">
+                    <span>Comment créer un compte sur MEAL-ESG ?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">Cliquez sur "Connexion" puis "S'inscrire". Remplissez vos informations (nom, email, mot de passe) et votre compte est créé instantanément. Vous pouvez ensuite commencer à commander.</div>
+            </div>
+            <div class="faq-item-index">
+                <div class="faq-q">
+                    <span>Quels sont les horaires de commande ?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">Vous pouvez passer commande du lundi au vendredi de 07h00 à 18h00. Le service est disponible pendant toute la journée scolaire à l'ESGIS.</div>
+            </div>
+            <div class="faq-item-index">
+                <div class="faq-q">
+                    <span>Est-ce que je peux modifier ou annuler ma commande ?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">Oui, vous pouvez modifier votre panier à tout moment avant de valider. Une fois la commande confirmée et en préparation, il n'est plus possible de l'annuler.</div>
+            </div>
+            <div class="faq-item-index">
+                <div class="faq-q">
+                    <span>Comment fonctionne le paiement ?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">Le système de paiement en ligne est en cours d'intégration dans ce prototype. Pour l'instant, le règlement se fait directement à la cantine lors de la récupération de votre commande.</div>
+            </div>
+            <div class="faq-item-index">
+                <div class="faq-q">
+                    <span>Le menu change-t-il chaque semaine ?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">Oui ! Notre équipe renouvelle une partie du menu chaque semaine en fonction des saisons et des retours de nos étudiants. Consultez régulièrement la section "Menu" pour les nouveautés.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ NEWSLETTER ══ -->
+    <section class="newsletter-section">
+        <div class="newsletter-inner reveal-up">
+            <span class="newsletter-emoji">📬</span>
+            <h2>Restez informé des nouveautés</h2>
+            <p>Recevez chaque semaine le menu du jour, les offres spéciales et les nouveautés de MEAL-ESG directement dans votre boîte mail.</p>
+            <div class="newsletter-form" id="newsletter-form">
+                <input type="email" class="newsletter-input" id="newsletter-email" placeholder="votre.email@esgis.org">
+                <button class="newsletter-btn" id="newsletter-btn">S'abonner →</button>
+            </div>
+            <div class="newsletter-success" id="newsletter-success">
+                ✅ Merci ! Vous êtes bien inscrit(e).
+            </div>
+            <p class="newsletter-note">Pas de spam. Désinscription en un clic.</p>
+        </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="footer-section reveal-up" style="--d:0s">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <!-- Colonne brand -->
+                <div class="footer-col footer-col-brand">
+                    <p class="footer-brand-name">MEAL-ESG</p>
+                    <p class="footer-col-title" style="margin-top:10px">Notre mission</p>
+                    <p>Rendre la gastronomie accessible à tous les étudiants de l'ESGIS. Une cantine moderne, rapide et de qualité.</p>
+                </div>
+                <!-- Colonne navigation -->
+                <div class="footer-col">
+                    <p class="footer-col-title">Navigation</p>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="plat_menu.html">Menu</a></li>
+                        <li><a href="cart.html">Mon panier</a></li>
+                        <li><a href="#Apropos-section">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Colonne légal -->
+                <div class="footer-col">
+                    <p class="footer-col-title">Informations</p>
+                    <ul>
+                        <li><a href="connexion.html">Connexion</a></li>
+                        <li><a href="connexion.html">Créer un compte</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="politique-confidentialite.html">Confidentialité</a></li>
+                        <li><a href="conditions-generales.html">CGU</a></li>
+                    </ul>
+                </div>
+                <!-- Colonne contact + réseaux -->
+                <div class="footer-col footer-col-social">
+                    <p class="footer-col-title">Nous suivre</p>
+                    <div class="footer-social-row">
+                        <a href="#" class="footer-social-icon" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="footer-social-icon" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="footer-social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="footer-social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <p class="footer-col-title" style="margin-top:20px">Contact</p>
+                    <ul>
+                        <li><a href="mailto:meal@esgis.org">📧 meal@esgis.org</a></li>
+                        <li><a href="tel:+22890000000">📞 +228 90 00 00 00</a></li>
+                        <li><a href="#">📍 ESGIS, Lomé, Togo</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MEAL-ESG · Projet ESGIS. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="mentions-legales.html">Mentions légales</a>
+                    <a href="politique-confidentialite.html">Confidentialité</a>
+                    <a href="conditions-generales.html">CGU</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="Apply.js"></script>
+    <script>
+    /* ══════════════════════════════════════════════
+       PRELOADER
+    ══════════════════════════════════════════════ */
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            var pre = document.getElementById('preloader');
+            if (pre) pre.classList.add('hidden');
+        }, 1300);
+    });
+
+    /* ══════════════════════════════════════════════
+       BARRE D'ANNONCE — fermeture
+    ══════════════════════════════════════════════ */
+    var announceClose = document.getElementById('announce-close');
+    if (announceClose) {
+        // Ne plus afficher si déjà fermée
+        if (sessionStorage.getItem('announce_closed')) {
+            var bar = document.getElementById('announce-bar');
+            if (bar) bar.style.display = 'none';
+        }
+        announceClose.addEventListener('click', function() {
+            var bar = document.getElementById('announce-bar');
+            if (bar) { bar.style.opacity = '0'; bar.style.transition = '0.3s'; setTimeout(function(){ bar.style.display='none'; }, 300); }
+            sessionStorage.setItem('announce_closed', '1');
+        });
+    }
+
+    /* ══════════════════════════════════════════════
+       BURGER MENU MOBILE
+    ══════════════════════════════════════════════ */
+    var burgerBtn  = document.getElementById('burger-btn');
+    var mobileNav  = document.getElementById('mobile-nav');
+    if (burgerBtn && mobileNav) {
+        burgerBtn.addEventListener('click', function() {
+            var isOpen = mobileNav.classList.toggle('open');
+            burgerBtn.classList.toggle('open', isOpen);
+            burgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+    }
+    function closeMobileNav() {
+        if (mobileNav)  mobileNav.classList.remove('open');
+        if (burgerBtn) { burgerBtn.classList.remove('open'); burgerBtn.setAttribute('aria-expanded', 'false'); }
+    }
+    // Fermer au clic extérieur
+    document.addEventListener('click', function(e) {
+        if (mobileNav && mobileNav.classList.contains('open') &&
+            !mobileNav.contains(e.target) && !burgerBtn.contains(e.target)) {
+            closeMobileNav();
+        }
+    });
+
+    /* ══════════════════════════════════════════════
+       SEARCH — redirige vers plat_menu.html
+    ══════════════════════════════════════════════ */
+    var searchInput = document.getElementById('search');
+    if (searchInput) {
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && searchInput.value.trim()) {
+                window.location.href = 'plat_menu.html?q=' + encodeURIComponent(searchInput.value.trim());
+            }
+        });
+    }
+
+    /* ══════════════════════════════════════════════
+       SESSION — affiche le bon bouton dans le hero
+    ══════════════════════════════════════════════ */
+    (function() {
+        var actionsEl = document.getElementById('hero-auth-actions');
+        if (!actionsEl) return;
+        try {
+            var session = JSON.parse(localStorage.getItem('meal_session') || 'null');
+            if (session && session.name) {
+                actionsEl.innerHTML =
+                    '<div class="session-greeting">' +
+                        '<span class="session-avatar">' + session.name.charAt(0).toUpperCase() + '</span>' +
+                        '<div>' +
+                            '<p class="session-name">Bonjour, <strong>' + session.name + '</strong> 👋</p>' +
+                            '<button class="btn-logout" id="btn-logout">Se déconnecter</button>' +
+                        '</div>' +
+                    '</div>';
+                document.getElementById('btn-logout').addEventListener('click', function() {
+                    localStorage.removeItem('meal_session');
+                    location.reload();
+                });
+            } else {
+                actionsEl.innerHTML =
+                    '<button class="btn-outline"><a href="connexion.html">Connexion</a></button>' +
+                    '<a href="connexion.html" class="btn-register">Créer un compte →</a>';
+            }
+        } catch(e) {
+            actionsEl.innerHTML = '<button class="btn-outline"><a href="connexion.html">Connexion</a></button>';
+        }
+    })();
+
+    /* ══════════════════════════════════════════════
+       TOAST PANIER (add-to-cart sur l'index)
+    ══════════════════════════════════════════════ */
+    var indexToast = document.getElementById('index-toast');
+    var indexToastMsg = document.getElementById('index-toast-msg');
+    var toastTimer;
+    function showIndexToast(msg) {
+        if (!indexToast) return;
+        indexToastMsg.textContent = msg;
+        indexToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() { indexToast.classList.remove('show'); }, 2800);
+    }
+    // Intercepter les clics "Ajouter au panier" sur la page d'accueil
+    document.querySelectorAll('.add-to-cart').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            var name = btn.dataset.name || 'Plat';
+            showIndexToast(name + ' ajouté au panier !');
+            // Animer le compteur du panier
+            var countEl = document.getElementById('cart-count');
+            if (countEl) {
+                try {
+                    var cart = JSON.parse(localStorage.getItem('meal_esg_cart_v1') || '[]');
+                    var total = cart.reduce(function(s,i){ return s+(i.qty||0); }, 0);
+                    countEl.textContent = total;
+                    countEl.style.transform = 'scale(1.5)';
+                    setTimeout(function(){ countEl.style.transform = ''; countEl.style.transition = 'transform 0.2s'; }, 250);
+                } catch(err) {}
+            }
+        });
+    });
+
+    /* ══════════════════════════════════════════════
+       SCROLL REVEAL — IntersectionObserver
+    ══════════════════════════════════════════════ */
+    var revealObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            var delay = el.style.getPropertyValue('--d') || '0s';
+            el.style.transitionDelay = delay;
+            el.classList.add('revealed');
+            revealObs.unobserve(el);
+        });
+    }, { threshold: 0.10 });
+    document.querySelectorAll('.reveal-up, .reveal-right').forEach(function(el) {
+        revealObs.observe(el);
+    });
+
+    /* ══════════════════════════════════════════════
+       HERO : override reveal-up (keyframes gèrent)
+    ══════════════════════════════════════════════ */
+    document.querySelectorAll('.hero-content .reveal-up, .hero-visual.reveal-right').forEach(function(el) {
+        revealObs.unobserve(el);
+    });
+
+    /* ══════════════════════════════════════════════
+       BOUTON RETOUR EN HAUT
+    ══════════════════════════════════════════════ */
+    var backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', function() {
+        if (backBtn) {
+            if (window.scrollY > 400) backBtn.classList.add('visible');
+            else backBtn.classList.remove('visible');
+        }
+        // NAV active link
+        updateActiveNav();
+    });
+    if (backBtn) {
+        backBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    /* ══════════════════════════════════════════════
+       NAV ACTIVE LINK AU SCROLL
+    ══════════════════════════════════════════════ */
+    function updateActiveNav() {
+        var sections = [
+            { id: 'Apropos-section', href: '#Apropos-section' },
+            { id: 'menu-section',    href: 'plat_menu.html' }
+        ];
+        var navLinks = document.querySelectorAll('.nav-links a');
+        var scrollY  = window.scrollY + 120;
+        navLinks.forEach(function(a) { a.classList.remove('active-nav'); });
+        // Accueil actif en haut
+        if (scrollY < 400) {
+            var accueilLink = document.querySelector('.nav-links a[href="#"]');
+            if (accueilLink) accueilLink.classList.add('active-nav');
+            return;
+        }
+        sections.forEach(function(s) {
+            var el = document.getElementById(s.id);
+            if (!el) return;
+            if (scrollY >= el.offsetTop && scrollY < el.offsetTop + el.offsetHeight) {
+                navLinks.forEach(function(a) {
+                    if (a.getAttribute('href') === s.href || a.getAttribute('href') === '#' + s.id) {
+                        a.classList.add('active-nav');
+                    }
+                });
+            }
+        });
+    }
+    updateActiveNav();
+
+    /* ══════════════════════════════════════════════
+       COMPTEUR PANIER
+    ══════════════════════════════════════════════ */
+    (function() {
+        try {
+            var cart  = JSON.parse(localStorage.getItem('meal_esg_cart_v1') || '[]');
+            var total = cart.reduce(function(s, i) { return s + (i.qty || 0); }, 0);
+            var el = document.getElementById('cart-count');
+            if (el) el.textContent = total;
+        } catch(e) {}
+    })();
+    </script>
+</body>
+</html>
